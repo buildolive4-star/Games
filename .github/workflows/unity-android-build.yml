@@ -1,0 +1,62 @@
+name: Unity Android APK Build (GameCI Template)
+
+# Use this workflow when building a native Unity C# project on GitHub Actions.
+# Required GitHub Repository Secrets:
+#   1. UNITY_LICENSE   (your .ulf license file contents)
+#   2. UNITY_EMAIL     (your Unity ID email)
+#   3. UNITY_PASSWORD  (your Unity ID password)
+
+on:
+  workflow_dispatch:
+    inputs:
+      unity_version:
+        description: "Unity Editor Version"
+        required: true
+        default: "2022.3.42f1"
+      build_target:
+        description: "Target Platform"
+        required: true
+        default: "Android"
+        type: choice
+        options:
+          - Android
+          - WebGL
+          - StandaloneWindows64
+
+jobs:
+  build-unity:
+    name: Build Unity ${{ inputs.build_target || 'Android' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-${{ inputs.build_target || 'Android' }}-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-${{ inputs.build_target || 'Android' }}-
+
+      - name: Build Unity Project
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: ${{ inputs.unity_version || '2022.3.42f1' }}
+          targetPlatform: ${{ inputs.build_target || 'Android' }}
+          androidExportType: androidPackage
+          buildName: PlayGoldenCasino
+
+      - name: Upload Unity Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PlayGoldenCasino-Unity-${{ inputs.build_target || 'Android' }}
+          path: build/${{ inputs.build_target || 'Android' }}
+          retention-days: 30

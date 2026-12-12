@@ -1,0 +1,134 @@
+name: Build Play Golden Casino (Android APK + Web Bundle)
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android-and-web:
+    name: Build Web Dist & Landscape Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript check & production build
+        run: |
+          npm run lint
+          npm run build
+
+      - name: Upload Web Build Artifact (dist/)
+        uses: actions/upload-artifact@v4
+        with:
+          name: PlayGoldenCasino-Web-Dist
+          path: dist/
+          retention-days: 30
+
+      - name: Setup Java 21 (for Android Gradle build)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Wrap dist/ into Fullscreen Landscape Android APK via Capacitor
+        run: |
+          npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+          cat <<'EOF' > capacitor.config.json
+          {
+            "appId": "com.playgoldencasino.terminal",
+            "appName": "Play Golden Casino",
+            "webDir": "dist",
+            "bundledWebRuntime": false,
+            "android": {
+              "backgroundColor": "#0e1013",
+              "allowMixedContent": true
+            }
+          }
+          EOF
+          npx cap add android
+          npx cap sync android
+
+          # Lock Android Activity to Fullscreen Landscape Mode
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:screenOrientation="sensorLandscape"/' "$MANIFEST"
+
+          # Enable Edge-to-Edge Immersive Fullscreen in MainActivity
+          MAIN_ACT=$(find android/app/src/main/java -name "MainActivity.java" | head -n 1)
+          cat <<'EOF' > "$MAIN_ACT"
+          package com.playgoldencasino.terminal;
+
+          import android.os.Bundle;
+          import android.view.View;
+          import android.view.WindowManager;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              protected void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                  hideSystemUI();
+              }
+
+              @Override
+              public void onWindowFocusChanged(boolean hasFocus) {
+                  super.onWindowFocusChanged(hasFocus);
+                  if (hasFocus) {
+                      hideSystemUI();
+                  }
+              }
+
+              private void hideSystemUI() {
+                  getWindow().getDecorView().setSystemUiVisibility(
+                      View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                          | View.SYSTEM_UI_FLAG_FULLSCREEN
+                          | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                          | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                          | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                          | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                  );
+              }
+          }
+          EOF
+
+      - name: Compile Android Debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Copy APK to release output folder
+        run: |
+          mkdir -p release-output
+          cp android/app/build/outputs/apk/debug/app-debug.apk release-output/PlayGoldenCasino-Landscape.apk
+
+      - name: Upload Downloadable Android APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PlayGoldenCasino-Android-APK
+          path: release-output/PlayGoldenCasino-Landscape.apk
+          retention-days: 30
+
+      - name: Attach APK to GitHub Release (on v* tags)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-output/PlayGoldenCasino-Landscape.apk

@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #050812;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .font-casino {
+    font-family: 'Cinzel', Georgia, serif;
+  }
+
+  .font-arcade {
+    font-family: 'Barlow Condensed', system-ui, sans-serif;
+  }
+
+  .font-led {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ==================== SCREENSHOT 2: LOGIN CRIMSON STARBURST ==================== */
+.bg-casino-starburst {
+  background-color: #360307;
+  background-image:
+    radial-gradient(circle at 48% 48%, rgba(160, 12, 22, 0.55) 0%, rgba(56, 3, 8, 0.92) 68%, #1d0103 100%),
+    repeating-conic-gradient(
+      from 0deg at 48% 48%,
+      rgba(130, 8, 16, 0.45) 0deg 8deg,
+      rgba(36, 2, 5, 0.45) 8deg 16deg
+    );
+}
+
+/* ==================== SCREENSHOT 3: SPIN 2 WIN NAVY DIAMOND MESH ==================== */
+.bg-spin2win-outer {
+  background-color: #0c1424;
+  background-image:
+    radial-gradient(circle at 50% 50%, #152238 0%, #090e1a 100%);
+}
+
+.bg-spin2win-mesh {
+  background-color: #0b2a7d;
+  background-image:
+    radial-gradient(circle at 50% 44%, rgba(30, 102, 224, 0.72) 0%, rgba(12, 42, 122, 0.94) 68%, rgba(7, 22, 68, 0.98) 100%),
+    linear-gradient(30deg, rgba(135, 206, 250, 0.1) 1px, transparent 1px),
+    linear-gradient(150deg, rgba(135, 206, 250, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(135, 206, 250, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 38px 64px, 38px 64px, 38px 64px;
+}
+
+/* ==================== PHOTO 4: LUCKY ABC ELECTRIC BLUE ARCADE ==================== */
+.bg-lucky-abc {
+  background-color: #0057b8;
+  background-image:
+    radial-gradient(circle at 24% 38%, rgba(0, 212, 255, 0.45) 0%, rgba(0, 104, 214, 0.65) 42%, rgba(0, 46, 128, 0.96) 100%),
+    linear-gradient(180deg, #003e9c 0%, #0073e6 48%, #0099ff 100%);
+}
+
+/* ==================== PHOTO 2: TRIPLE CHANCE GOLD ACTION BUTTONS ==================== */
+.tc-btn-gold {
+  background: linear-gradient(180deg, #ffffff 0%, #dbeafe 48%, #93c5fd 100%);
+  border: 3px solid #f59e0b;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.95), 0 3px 8px rgba(0, 0, 0, 0.55);
+}
+.tc-btn-green {
+  background: linear-gradient(180deg, #bbf7d0 0%, #4ade80 48%, #16a34a 100%);
+  border: 3px solid #facc15;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9), 0 3px 8px rgba(0, 0, 0, 0.55);
+}
+
+/* ==================== SCREENSHOT 1: DOUBLE CHANCE PEACH GINGHAM ==================== */
+.bg-doublechance-gingham {
+  background-color: #fcd6be;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(240, 158, 124, 0.38) 0px,
+      rgba(240, 158, 124, 0.38) 22px,
+      transparent 22px,
+      transparent 44px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(240, 158, 124, 0.38) 0px,
+      rgba(240, 158, 124, 0.38) 22px,
+      transparent 22px,
+      transparent 44px
+    );
+}
+
+.border-arcade-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #d62828 0px,
+    #d62828 9px,
+    #fff7ed 9px,
+    #fff7ed 18px
+  );
+}
+
+/* ==================== AUTHENTIC GLOSSY ARCADE SURFACES ==================== */
+.bg-vip-casino {
+  background-color: #0b1936;
+  background-image: radial-gradient(circle at 50% 45%, #16336d 0%, #081226 100%);
+}
+
+.bg-vip-doublechance {
+  background-color: #1a1a1a;
+}
+
+.surface-gold-bar {
+  background: linear-gradient(180deg, #ffea9c 0%, #f5b324 48%, #c97d0b 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -2px 3px rgba(105, 48, 0, 0.45);
+}
+
+/* Screenshot 3 glossy silver-chrome bottom arcade buttons (INFO / ADVANCE / DOUBLE / REPEAT / CLEAR) */
+.s2w-chrome-btn {
+  background: linear-gradient(180deg, #eef2f7 0%, #c9d5e4 45%, #94a5bc 55%, #bcc9da 100%);
+  border: 2.5px solid #e2e8f0;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -3px 4px rgba(30, 41, 59, 0.45),
+    0 4px 10px rgba(0, 0, 0, 0.65);
+  transition: transform 90ms ease, filter 90ms ease;
+}
+.s2w-chrome-btn:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+.s2w-chrome-btn:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+/* Screenshot 3 glossy emerald green BET button */
+.s2w-bet-btn {
+  background: linear-gradient(180deg, #9ce0b5 0%, #5bb97f 46%, #318753 54%, #49a46d 100%);
+  border: 2.5px solid #d1fae5;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -3px 5px rgba(6, 78, 59, 0.55),
+    0 4px 12px rgba(0, 0, 0, 0.65);
+  transition: transform 90ms ease, filter 90ms ease;
+}
+.s2w-bet-btn:hover:not(:disabled) {
+  filter: brightness(1.09);
+}
+.s2w-bet-btn:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+/* Screenshot 3 glossy cream-ivory 1..9, 0 number tiles */
+.s2w-ivory-tile {
+  background: linear-gradient(180deg, #f3f1e5 0%, #dcd7c2 58%, #bab399 100%);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.92),
+    inset 0 -3px 4px rgba(0, 0, 0, 0.28),
+    0 3px 6px rgba(0, 0, 0, 0.55);
+}
+.s2w-ivory-tile:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffffff 0%, #eae5d0 58%, #c9c2a8 100%);
+}
+
+/* 3D Lobby & Modal helper styles */
+.panel-3d-obsidian {
+  background: linear-gradient(180deg, #16223d 0%, #0b1429 100%);
+  border: 1.5px solid rgba(245, 196, 81, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 20px rgba(0, 0, 0, 0.55);
+}
+
+.panel-3d-vault {
+  background: linear-gradient(180deg, #060911 0%, #101726 100%);
+  border: 1.5px solid rgba(251, 191, 36, 0.6);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+.btn-3d-gold {
+  background: linear-gradient(180deg, #fef08a 0%, #f59e0b 52%, #b45309 100%);
+  border: 1px solid #fef3c7;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), 0 3px 0 #78350f;
+}
+.btn-3d-gold:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.btn-3d-emerald {
+  background: linear-gradient(180deg, #6ee7b7 0%, #10b981 50%, #047857 100%);
+  border: 1px solid #d1fae5;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), 0 3px 0 #064e3b;
+}
+
+.btn-3d-steel {
+  background: linear-gradient(180deg, #334155 0%, #1e293b 55%, #0f172a 100%);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 0 #020617;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Play Golden Casino — Amusement Terminal",
+  "description": "Strictly for amusement virtual-points casino terminal featuring Spin 2 Win Timer, Double Chance dual-wheel 00-99 Jodi, Andar Bahar, ticket booking, and live draw history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
